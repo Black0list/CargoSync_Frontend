@@ -23,6 +23,11 @@ export class AuthService {
     );
   }
 
+  register(userData: { name: string; email: string; password: string; role: string; }): Observable<any> {
+    const REGISTER_API_URL = `${environment.apiUrl}/auth/register`;
+    return this.http.post<any>(REGISTER_API_URL, userData);
+  }
+
   logout(): void {
     localStorage.removeItem('token');
   }
