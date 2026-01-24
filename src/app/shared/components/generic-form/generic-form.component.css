@@ -1,0 +1,19 @@
+.form-control:focus {
+    border-color: #FF9F43;
+    box-shadow: 0 0 0 0.25rem rgba(255, 159, 67, 0.25);
+}
+
+.btn-primary {
+    background-color: #FF9F43;
+    border-color: #FF9F43;
+}
+
+.btn-primary:hover {
+    background-color: #e68a35;
+    border-color: #e68a35;
+}
+
+.btn-primary:disabled {
+    background-color: #ffc994;
+    border-color: #ffc994;
+}

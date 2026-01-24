@@ -1,0 +1,115 @@
+<app-navbar></app-navbar>
+
+<div class="product-details-container py-5" *ngIf="product">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Image Carousel Section -->
+            <div class="col-md-6">
+                <div class="carousel-wrapper shadow-sm rounded-4 overflow-hidden position-relative bg-white">
+                    <div class="main-image-viewport">
+                        @if (product.imageUrls && product.imageUrls.length > 0) {
+                        <img [src]="product.imageUrls[currentImageIndex]" class="img-fluid main-img"
+                            alt="Product Image">
+                        } @else {
+                        <img src="https://via.placeholder.com/600x600?text=No+Image" class="img-fluid main-img"
+                            alt="No Image">
+                        }
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    @if (product.imageUrls && product.imageUrls.length > 1) {
+                    <button class="carousel-btn prev" (click)="prevImage()">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" (click)="nextImage()">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    }
+
+                    <!-- Thumbnails -->
+                    <div class="thumbnails-container d-flex justify-content-center gap-2 p-3 bg-light border-top">
+                        @for (img of product.imageUrls; track $index) {
+                        <div class="thumb-box" [class.active]="$index === currentImageIndex"
+                            (click)="setCurrentImage($index)">
+                            <img [src]="img" alt="thumb">
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info Section -->
+            <div class="col-md-6">
+                <div class="product-info-card p-4 h-100 d-flex flex-column">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-2">
+                            <li class="breadcrumb-item"><a routerLink="/store"
+                                    class="text-orange text-decoration-none">Store</a></li>
+                            <li class="breadcrumb-item active">{{ product.category?.name || 'General' }}</li>
+                        </ol>
+                    </nav>
+
+                    <h1 class="display-6 fw-bold mb-3">{{ product.name }}</h1>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <h2 class="price-text text-orange fw-bold mb-0">${{ product.price }}</h2>
+                        <span class="badge rounded-pill"
+                            [ngClass]="product.totalQuantity > 5 ? 'bg-success-subtle text-success' : (product.totalQuantity > 0 ? 'bg-warning-subtle text-warning' : 'bg-danger-subtle text-danger')">
+                            {{ product.totalQuantity > 0 ? 'In Stock (' + product.totalQuantity + ')' : 'Out of Stock'
+                            }}
+                        </span>
+                    </div>
+
+                    <div class="product-meta mb-4">
+                        <div class="meta-item mb-2">
+                            <span class="text-muted small text-uppercase fw-bold">SKU:</span>
+                            <span class="ms-2 fw-medium">{{ product.sku }}</span>
+                        </div>
+                        <div class="meta-item mb-2">
+                            <span class="text-muted small text-uppercase fw-bold">Unit:</span>
+                            <span class="ms-2 fw-medium">{{ product.unit }}</span>
+                        </div>
+                    </div>
+
+                    <p class="description text-muted mb-5 flex-grow-1">
+                        {{ product.description }}
+                    </p>
+
+                    <div class="actions d-flex gap-3">
+                        <button class="btn btn-warning btn-lg flex-grow-1 fw-bold py-3 shadow-sm rounded-3"
+                            [disabled]="product.totalQuantity <= 0" (click)="cartService.addToCart(product)">
+                            <i class="bi bi-cart-plus-fill me-2"></i> ADD TO CART
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg btn-icon-only rounded-3 shadow-sm">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="trust-badges mt-5 d-flex gap-4 border-top pt-4">
+                        <div class="trust-item text-center">
+                            <i class="bi bi-truck fs-3 text-orange"></i>
+                            <p class="small mb-0 mt-1">Free Shipping</p>
+                        </div>
+                        <div class="trust-item text-center">
+                            <i class="bi bi-shield-check fs-3 text-orange"></i>
+                            <p class="small mb-0 mt-1">2 Year Warranty</p>
+                        </div>
+                        <div class="trust-item text-center">
+                            <i class="bi bi-arrow-counterclockwise fs-3 text-orange"></i>
+                            <p class="small mb-0 mt-1">30 Days Return</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 text-center" *ngIf="!product">
+    <div class="spinner-border text-orange" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<app-footer></app-footer>

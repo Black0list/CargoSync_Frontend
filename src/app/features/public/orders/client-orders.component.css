@@ -1,0 +1,192 @@
+.orders-container {
+    background-color: var(--cs-bg);
+    min-height: 100vh;
+}
+
+.text-orange {
+    color: var(--cs-primary) !important;
+}
+
+.btn-outline-orange {
+    border-color: var(--cs-primary);
+    color: var(--cs-primary);
+}
+
+.btn-outline-orange:hover {
+    background: var(--cs-primary);
+    color: white;
+}
+
+.order-card {
+    background: var(--cs-bg-card);
+    border: 1px solid var(--cs-border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--cs-text);
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.order-header.bg-light {
+    background-color: var(--cs-bg) !important;
+}
+
+.uppercase-id {
+    letter-spacing: 0.5px;
+    font-size: 0.65rem;
+}
+
+/* Shipping Tracker Styles */
+.shipping-tracker {
+    padding: 10px 0;
+}
+
+.tracker-steps {
+    margin-bottom: 20px;
+}
+
+.tracker-line {
+    position: absolute;
+    top: 13px;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    background: var(--cs-border);
+    z-index: 1;
+}
+
+.tracker-line.processing {
+    background: linear-gradient(to right, var(--cs-primary) 33%, var(--cs-border) 33%);
+}
+
+.tracker-line.shipped {
+    background: linear-gradient(to right, var(--cs-primary) 66%, var(--cs-border) 66%);
+}
+
+.tracker-line.delivered {
+    background: #28c76f;
+}
+
+.step.active .dot i.bi-truck {
+    color: white;
+}
+
+.step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 80px;
+}
+
+.step .dot {
+    width: 30px;
+    height: 30px;
+    background: var(--cs-bg-card);
+    border: 3px solid var(--cs-border);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--cs-text-muted);
+    position: relative;
+}
+
+.step.active .dot {
+    background: var(--cs-primary);
+    border-color: var(--cs-primary);
+    color: white;
+}
+
+.step.active .step-label {
+    color: var(--cs-text);
+    font-weight: 600;
+}
+
+.step-label {
+    font-size: 0.75rem;
+    color: var(--cs-text-muted);
+}
+
+.pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--cs-primary);
+    animation: pings 1.5s infinite;
+    z-index: -1;
+}
+
+@keyframes pings {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.btn-warning {
+    background: var(--cs-primary);
+    border: none;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: var(--cs-primary-hover);
+}
+
+.order-details-expanded {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-light {
+    --bs-table-bg: var(--cs-bg);
+}
+
+.text-dark {
+    color: var(--cs-text) !important;
+}
+
+.text-muted {
+    color: var(--cs-text-muted) !important;
+}
+
+.bg-light {
+    background-color: var(--cs-bg) !important;
+}
+
+.order-info-group .fw-bold {
+    color: var(--cs-text);
+}
+
+.total-section .text-dark {
+    color: var(--cs-text) !important;
+}
+
+.table {
+    color: var(--cs-text);
+}
+
+.table thead.table-light {
+    color: var(--cs-text);
+}

@@ -1,0 +1,106 @@
+<app-navbar></app-navbar>
+<div class="storefront-wrapper">
+
+  <!-- Special Offer Banner -->
+  <div class="promo-banner mb-4">
+    <div class="banner-content">
+      <div class="badge-new mb-2">LIMITED TIME OFFER</div>
+      <h1 class="display-4 fw-bold text-white mb-2">Special Offer - Up to 50% Off</h1>
+      <p class="lead text-white-50 mb-4">Discover premium logistics supplies and industrial tools at unbeatable prices.
+      </p>
+      <button class="btn btn-warning btn-lg px-5 fw-bold text-uppercase shadow-sm" routerLink="/orders">My Orders</button>
+    </div>
+    <div class="banner-overlay"></div>
+  </div>
+
+  <div class="container-fluid px-3 px-md-5">
+
+    <!-- Products Grid -->
+    <div class="row g-3 g-md-4">
+      @for (p of products; track p?.id ?? p?.sku) {
+      <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+        <div class="product-card shadow-sm h-100">
+          <!-- Image Section -->
+          <div class="card-img-wrapper" [routerLink]="['/product', p.id]">
+            <img [src]="p?.imageUrls?.[0] || 'https://via.placeholder.com/300?text=CargoSync'" class="product-img"
+              [alt]="p?.name" />
+
+            <div class="card-badges">
+              <span class="badge category-badge">{{ p?.category?.name || 'General' }}</span>
+              @if (p?.totalQuantity <= 5 && p?.totalQuantity> 0) {
+                <span class="badge stock-badge low-stock">Only {{ p?.totalQuantity }} left</span>
+                } @else if (p?.totalQuantity === 0) {
+                <span class="badge stock-badge out-of-stock">Out of Stock</span>
+                }
+            </div>
+          </div>
+
+          <!-- Info Section -->
+          <div class="card-info p-3 d-flex flex-column justify-content-between">
+            <div>
+              <h6 class="product-title mb-1 text-truncate" [routerLink]="['/product', p.id]" style="cursor: pointer;"
+                [title]="p?.name">{{ p?.name }}</h6>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="price-major">${{ p?.price }}</span>
+                <span class="unit-text text-muted">/ {{ p?.unit }}</span>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <div class="sold-info small text-muted">
+
+              </div>
+              <button class="add-to-cart-btn"
+                (click)="$event.stopPropagation(); cartService.addToCart(p)">
+                <i class="bi bi-cart-plus-fill"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Empty State -->
+    @if (products.length === 0) {
+    <div class="text-center py-5 my-5">
+      <div class="empty-icon-box mb-3">
+        <i class="bi bi-box2 text-muted opacity-25" style="font-size: 5rem;"></i>
+      </div>
+      <h3 class="text-muted fw-light">No products match your criteria</h3>
+      <button class="btn btn-outline-orange mt-3 px-4">Clear All Filters</button>
+    </div>
+    }
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+    <div class="d-flex justify-content-center mt-5 mb-5">
+      <nav>
+        <ul class="pagination pagination-primary custom-pagination gap-2 border-0">
+          <li class="page-item" [class.disabled]="currentPage === 0">
+            <button class="page-link rounded-circle border-0 shadow-sm" (click)="onPageChange(currentPage - 1)">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+          </li>
+
+          @for (p of [].constructor(totalPages); track $index) {
+          <li class="page-item" [class.active]="$index === currentPage">
+            <button class="page-link rounded-circle border-0 shadow-sm" (click)="onPageChange($index)">
+              {{ $index + 1 }}
+            </button>
+          </li>
+          }
+
+          <li class="page-item" [class.disabled]="currentPage === totalPages - 1">
+            <button class="page-link rounded-circle border-0 shadow-sm" (click)="onPageChange(currentPage + 1)">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    }
+
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,112 @@
+@if (user?.role === 'ADMIN' || user?.role === 'WAREHOUSE_MANAGER') {
+<app-sidebar></app-sidebar>
+} @else {
+<app-navbar></app-navbar>
+}
+
+<div class="py-4 px-4" [class.main-content]="user?.role === 'ADMIN' || user?.role === 'WAREHOUSE_MANAGER'"
+    [class.pt-5]="user?.role === 'CLIENT' || !user?.role">
+    <div class="container-fluid py-4 px-4">
+        <!-- Page Header -->
+        <div class="cs-page-header mb-4 shadow-sm p-4 rounded-4">
+            <h4 class="mb-1 fw-bold ">My Profile</h4>
+            <p class="text-muted mb-0 small text-uppercase ls-1">Account Management</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Profile Card -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm text-center p-4 h-100 rounded-4">
+                    <div class="profile-avatar-wrapper mb-3 mx-auto position-relative">
+                        <div class="avatar-circle rounded-circle shadow-sm d-flex align-items-center justify-content-center bg-primary text-white fs-1 fw-bold"
+                            style="width: 120px; height: 120px; margin: 0 auto;">
+                            {{ getInitials(user?.name) }}
+                        </div>
+                        <button
+                            class="btn btn-sm btn-primary avatar-edit-btn rounded-circle position-absolute bottom-0 end-0">
+                            <i class="bi bi-camera"></i>
+                        </button>
+                    </div>
+                    <h5 class="mb-1 fw-bold">{{ user?.name }}</h5>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 mb-3">{{ user?.role }}</span>
+
+                    <hr class="my-4 opacity-5">
+
+                    <div class="text-start">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-box bg-light rounded-3 p-2 me-3">
+                                <i class="bi bi-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <span class="text-muted tiny d-block text-uppercase">Email Address</span>
+                                <span class="small fw-bold">{{ user?.email }}</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-0">
+                            <div class="icon-box bg-light rounded-3 p-2 me-3">
+                                <i class="bi bi-shield-lock text-primary"></i>
+                            </div>
+                            <div>
+                                <span class="text-muted tiny d-block text-uppercase">Account Status</span>
+                                <span class="small fw-bold text-success">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Forms -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4 rounded-4">
+                    <div class="card-body p-4">
+                        <h6 class="mb-4 fw-bold">Personal Information</h6>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label small text-muted text-uppercase">Full Name</label>
+                                    <input type="text" class="form-control border-0 py-2 px-3" [value]="user?.name"
+                                        readonly>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label small text-muted text-uppercase">Email Address</label>
+                                    <input type="email" class="form-control border-0 py-2 px-3" [value]="user?.email"
+                                        readonly>
+                                </div>
+                            </div>
+                            <!-- <div class="mt-4 text-end">
+                                <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill fw-bold shadow-sm">Save Changes</button>
+                            </div> -->
+                            <div class="mt-4 p-3 bg-light rounded-3 border-start border-primary border-4">
+                                <p class="mb-0 small text-muted">Profile information is managed by your organization.
+                                    Please contact support to request changes.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h6 class="mb-4 text-danger fw-bold">Security & Privacy</h6>
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <div>
+                                <h6 class="mb-0 small fw-bold">Change Password</h6>
+                                <p class="text-muted small mb-0">Secure your account with a strong password</p>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm px-4 rounded-pill fw-bold"
+                                disabled>Update</button>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0 small fw-bold">Session Security</h6>
+                                <p class="text-muted small mb-0">Strict authentication requirements</p>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked readonly disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

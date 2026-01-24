@@ -1,0 +1,73 @@
+<div class="min-vh-100 d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="mb-1">Create Account</h2>
+            <p class="text-muted mb-4">Join CargoSync today.</p>
+
+
+            <form (ngSubmit)="onRegister()" #registerForm="ngForm" novalidate>
+
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input id="fullName" type="text" class="form-control" placeholder="Your name" name="name"
+                  [(ngModel)]="name" #nameModel="ngModel" required minlength="2"
+                  [class.is-invalid]="nameModel.invalid && (nameModel.touched || registerForm.submitted)" />
+                <div class="invalid-feedback">Name required (min 2 chars).</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" type="email" class="form-control" placeholder="you@example.com" name="email"
+                  [(ngModel)]="email" #emailModel="ngModel" required email
+                  [class.is-invalid]="emailModel.invalid && (emailModel.touched || registerForm.submitted)" />
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="password" class="form-label">Password</label>
+                  <input id="password" type="password" class="form-control" placeholder="••••••••" name="password"
+                    [(ngModel)]="password" #passwordModel="ngModel" required minlength="6"
+                    [class.is-invalid]="passwordModel.invalid && (passwordModel.touched || registerForm.submitted)" />
+                  <div class="invalid-feedback">Min 6 chars.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="confirmPassword" class="form-label">Confirm</label>
+                  <input id="confirmPassword" type="password" class="form-control" placeholder="••••••••"
+                    name="confirmPassword" [(ngModel)]="confirmPassword" #confirmPasswordModel="ngModel" required
+                    [class.is-invalid]="(confirmPasswordModel.touched || registerForm.submitted) && confirmPassword !== password" />
+                  <div class="invalid-feedback">Passwords must match.</div>
+                </div>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="terms" name="terms" [(ngModel)]="acceptTerms"
+                  #termsModel="ngModel" required
+                  [class.is-invalid]="termsModel.invalid && (termsModel.touched || registerForm.submitted)" />
+                <label class="form-check-label small" for="terms">
+                  I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+
+              <button class="btn btn-primary w-100" type="submit"
+                [disabled]="registerForm.invalid || password !== confirmPassword">
+                Create Account
+              </button>
+            </form>
+
+            <div class="text-center mt-4 text-muted small">
+              Already have an account?
+              <a routerLink="/login">Sign In</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

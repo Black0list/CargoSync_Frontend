@@ -1,0 +1,68 @@
+<app-sidebar></app-sidebar>
+<div class="main-content">
+    <div class="container-fluid py-4 px-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Warehouse Management</h2>
+                <p class="text-muted">Manage system warehouses and inventory locations.</p>
+            </div>
+            @if (!isManagedMode) {
+            <div class="col-auto">
+                <button class="btn btn-primary" (click)="toggleAddForm()">
+                    <i class="bi" [class.bi-plus-lg]="!showAddForm" [class.bi-x-lg]="showAddForm"></i>
+                    {{ showAddForm ? 'Close' : 'Add Warehouse' }}
+                </button>
+            </div>
+            }
+
+            @if (showAddForm && !isManagedMode) {
+            <div class="card mb-4 border-primary shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Add New Warehouse</h5>
+                </div>
+                <div class="card-body">
+                    <app-generic-form [fields]="warehouseFields" submitLabel="Create Warehouse"
+                        (formSubmit)="onFormSubmit($event)" (formCancel)="closeModals()">
+                    </app-generic-form>
+                </div>
+            </div>
+            }
+        </div>
+
+        <app-generic-table [title]="isManagedMode ? 'My Managed Warehouses' : 'Warehouses List'"
+            [columns]="displayColumns" [data]="warehouses" [showPagination]="true" [currentPage]="currentPage"
+            [pageSize]="pageSize" [totalElements]="totalElements" [totalPages]="totalPages"
+            [customActions]="customActions" [showEditAction]="!isManagedMode" [showDeleteAction]="!isManagedMode"
+            (actionClick)="onTableAction($event)" (pageChange)="onPageChange($event)"
+            (pageSizeChange)="onPageSizeChange($event)">
+        </app-generic-table>
+    </div>
+</div>
+
+<!-- Edit Warehouse Modal -->
+@if (showEditModal) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark">Edit Warehouse</h5>
+                <button type="button" class="btn-close" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body">
+                <app-generic-form [fields]="warehouseFields" [initialData]="currentWarehouse" submitLabel="Save Changes"
+                    (formSubmit)="onFormSubmit($event)" (formCancel)="closeModals()">
+                </app-generic-form>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Delete Confirmation -->
+@if (showDeleteModal) {
+<app-confirm-dialog [title]="'Delete Warehouse'"
+    [message]="'Are you sure you want to delete warehouse ' + currentWarehouse?.name + '?'"
+    description="This action cannot be undone." confirmLabel="Delete" type="delete" (confirm)="onDeleteConfirm()"
+    (cancel)="closeModals()">
+</app-confirm-dialog>
+}

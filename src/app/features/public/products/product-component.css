@@ -1,0 +1,202 @@
+.storefront-wrapper {
+    background-color: var(--cs-bg);
+    min-height: 100vh;
+}
+
+/* Promo Banner */
+.promo-banner {
+    position: relative;
+    height: 380px;
+    background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.4) 100%);
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.badge-new {
+    background: var(--cs-primary);
+    color: white;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Product Card */
+.product-card {
+    background: var(--cs-bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--cs-border);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-img-wrapper {
+    position: relative;
+    padding-top: 100%;
+    /* 1:1 Aspect Ratio */
+    overflow: hidden;
+    background: var(--cs-bg);
+    cursor: pointer;
+}
+
+.product-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+
+.card-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 3;
+}
+
+.category-badge {
+    background: var(--cs-bg-card);
+    color: var(--cs-text) !important;
+    font-weight: 600;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+    opacity: 0.9;
+}
+
+.stock-badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.low-stock {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+}
+
+.out-of-stock {
+    background: rgba(108, 117, 125, 0.9);
+    color: white;
+}
+
+.price-major {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cs-primary);
+}
+
+.unit-text {
+    color: var(--cs-text-muted) !important;
+}
+
+.product-title {
+    font-weight: 500;
+    color: var(--cs-text);
+    font-size: 0.95rem;
+}
+
+.add-to-cart-btn {
+    background: var(--cs-primary);
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+    background: var(--cs-primary-hover);
+    transform: scale(1.05);
+}
+
+.add-to-cart-btn:disabled {
+    background: var(--cs-text-muted);
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Pagination */
+.custom-pagination .page-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cs-text);
+    background: var(--cs-bg-card);
+    border: 1px solid var(--cs-border) !important;
+    transition: all 0.3s;
+}
+
+.custom-pagination .page-item.active .page-link {
+    background: var(--cs-primary) !important;
+    color: white !important;
+    border-color: var(--cs-primary) !important;
+}
+
+.custom-pagination .page-link:hover {
+    background: var(--cs-bg);
+    color: var(--cs-primary);
+}
+
+.btn-outline-orange {
+    border: 1px solid var(--cs-primary);
+    color: var(--cs-primary);
+}
+
+.btn-outline-orange:hover {
+    background: var(--cs-primary);
+    color: white;
+}
+
+[data-theme="dark"] .product-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .category-badge {
+    background: rgba(0, 0, 0, 0.5);
+}

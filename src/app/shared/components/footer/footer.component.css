@@ -1,0 +1,75 @@
+.cs-footer {
+    background-color: var(--cs-bg-card);
+    border-top: 1px solid var(--cs-border);
+    color: var(--cs-text);
+    transition: all 0.3s ease;
+}
+
+.footer-brand .text-primary {
+    color: var(--cs-primary) !important;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: var(--cs-text-muted);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--cs-primary);
+    padding-left: 5px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--cs-bg);
+    color: var(--cs-text-muted);
+    border: 1px solid var(--cs-border);
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    background-color: var(--cs-primary);
+    color: #fff;
+    border-color: var(--cs-primary);
+    transform: translateY(-2px);
+}
+
+.custom-newsletter .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    font-size: 0.9rem;
+}
+
+.custom-newsletter .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    font-weight: 600;
+}
+
+.payment-methods i {
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.payment-methods i:hover {
+    opacity: 1;
+}
+
+hr {
+    border-color: var(--cs-border);
+}
+
+/* Dark mode adjustments if needed */
+[data-theme="dark"] .cs-footer {
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+}

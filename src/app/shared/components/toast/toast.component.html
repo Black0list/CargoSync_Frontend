@@ -1,0 +1,15 @@
+<div class="toast-container">
+    @for (toast of toasts; track toast.id) {
+    <div class="toast-item" [class.toast-success]="toast.type === 'success'"
+        [class.toast-error]="toast.type === 'error'" [class.toast-warning]="toast.type === 'warning'"
+        [class.toast-info]="toast.type === 'info'" [class.slide-in]="toast.visible" [class.slide-out]="!toast.visible">
+        <div class="toast-content">
+            <i class="bi" [ngClass]="getIcon(toast.type)"></i>
+            <span class="toast-message">{{ toast.message }}</span>
+        </div>
+        <button class="toast-close" (click)="dismiss(toast.id)">
+            <i class="bi bi-x"></i>
+        </button>
+    </div>
+    }
+</div>

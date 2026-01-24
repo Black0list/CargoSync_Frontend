@@ -1,0 +1,100 @@
+.profile-avatar-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.avatar-edit-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--cs-bg-card);
+    transition: all 0.2s ease;
+}
+
+.avatar-edit-btn:hover {
+    transform: scale(1.1);
+}
+
+.tiny {
+    font-size: 0.6rem;
+    letter-spacing: 0.05rem;
+    font-weight: 700;
+}
+
+.ls-1 {
+    letter-spacing: 0.1rem;
+}
+
+.icon-box {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+.form-control:focus {
+    background: var(--cs-bg) !important;
+    box-shadow: 0 0 0 4px var(--cs-primary-light);
+    border: 1px solid var(--cs-primary) !important;
+}
+
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+[data-theme="dark"] .avatar-edit-btn {
+    border-color: var(--cs-bg-card);
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: var(--cs-bg-card) !important;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: var(--cs-bg) !important;
+}
+
+[data-theme="dark"] .form-control {
+    background: var(--cs-bg) !important;
+    color: var(--cs-text);
+}
+
+[data-theme="dark"] .text-dark {
+    color: var(--cs-text) !important;
+}
+
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: var(--cs-text) !important;
+}
+
+.main-content {
+    margin-left: 240px;
+    background-color: var(--cs-bg);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+:host-context(body.sidebar-collapsed) .main-content {
+    margin-left: 70px;
+}
+
+@media (max-width: 991px) {
+    .main-content {
+        margin-left: 0 !important;
+    }
+}

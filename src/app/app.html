@@ -1,1 +1,10 @@
+<!-- Loading Spinner (Water Ripple) -->
+<div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner">
+        <div class="spinner-dot"></div>
+    </div>
+</div>
+
 <router-outlet></router-outlet>
+<app-cart-sidebar></app-cart-sidebar>
+<app-toast></app-toast>

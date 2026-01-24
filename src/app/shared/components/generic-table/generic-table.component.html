@@ -1,0 +1,182 @@
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="card-header bg-white py-3 border-0">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <h5 class="mb-0 fw-bold text-dark">{{ title }}</h5>
+
+            @if (selectedItems.size > 0) {
+            <div class="bulk-actions d-flex align-items-center gap-3 animate-fade-in">
+                <span class="text-muted small fw-medium">{{ selectedItems.size }} items selected</span>
+                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-2 "
+                    (click)="onAction('bulk-delete', selectedItems)">
+                    <i class="bi bi-trash"></i>
+                    Delete Selected
+                </button>
+            </div>
+            }
+
+            <div class="search-container position-relative">
+                <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input type="text" class="form-control ps-5 text-dark rounded-pill border-orange bg-light"
+                    placeholder="Search..." [(ngModel)]="searchTerm" (ngModelChange)="onSearch()">
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        @if (showSelection) {
+                        <th class="px-4 py-3 border-0" style="width: 40px;">
+                            <input type="checkbox" class="form-check-input" [checked]="isAllSelected()"
+                                (change)="toggleAll($event)">
+                        </th>
+                        }
+                        @for (col of columns; track col.key) {
+                        <th class="px-4 py-3 border-0" [class.cursor-pointer]="col.sortable !== false"
+                            (click)="col.sortable !== false ? onSort(col.key) : null">
+                            <div class="d-flex align-items-center gap-2">
+                                {{ col.label }}
+                                @if (col.sortable !== false) {
+                                <i class="bi" [class.bi-arrow-down-up]="sortKey !== col.key"
+                                    [class.bi-arrow-up]="sortKey === col.key && sortDirection === 'asc'"
+                                    [class.bi-arrow-down]="sortKey === col.key && sortDirection === 'desc'"
+                                    [class.text-primary]="sortKey === col.key"></i>
+                                }
+                            </div>
+                        </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of filteredData; track item.id || $index) {
+                    <tr class="transition-all" [class.table-active]="selectedItems.has(item)">
+                        @if (showSelection) {
+                        <td class="px-4 py-3 border-0 border-top">
+                            <input type="checkbox" class="form-check-input" [checked]="selectedItems.has(item)"
+                                (change)="toggleSelection(item)">
+                        </td>
+                        }
+                        @for (col of columns; track col.key) {
+                        <td class="px-4 py-3 border-0 border-top">
+                            @if (col.type === 'badge') {
+                            <span
+                                [class]="'badge ' + (col.badgeClass ? col.badgeClass(item[col.key]) : 'bg-secondary')">
+                                {{ getDisplayValue(item, col) }}
+                            </span>
+                            } @else if (col.type === 'actions') {
+                            <div class="d-flex gap-2">
+                                @for (action of customActions; track action.id) {
+                                @if (!action.show || action.show(item)) {
+                                <button
+                                    [class]="'btn btn-sm rounded-circle action-btn ' + (action.class || 'btn-outline-secondary')"
+                                    [title]="action.title" (click)="onAction(action.id, item)">
+                                    <i [class]="'bi ' + action.icon"></i>
+                                </button>
+                                }
+                                }
+                                @if (showViewAction) {
+                                <button class="btn btn-sm btn-outline-info rounded-circle action-btn"
+                                    title="View Details" (click)="onAction('view', item)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                }
+                                @if (showEditAction) {
+                                <button class="btn btn-sm btn-outline-primary rounded-circle action-btn" title="Edit"
+                                    (click)="onAction('edit', item)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                }
+                                @if (showDeleteAction) {
+                                <button class="btn btn-sm btn-outline-danger rounded-circle action-btn" title="Delete"
+                                    (click)="onAction('delete', item)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                                }
+                            </div>
+                            } @else {
+                            {{ getDisplayValue(item, col) }}
+                            }
+                        </td>
+                        }
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td [attr.colspan]="columns.length + (showSelection ? 1 : 0)"
+                            class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                            No data found matching your search.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination Footer -->
+    @if (showPagination && totalElements > 0) {
+    <div class="card-footer bg-white border-0 py-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <!-- Page Size Selector -->
+            <div class="d-flex align-items-center gap-2">
+                <span class="text-muted small">Show</span>
+                <select class="form-select form-select-sm page-size-select" [value]="pageSize"
+                    (change)="onPageSizeSelect($event)">
+                    @for (size of pageSizeOptions; track size) {
+                    <option [value]="size" [selected]="size === pageSize">{{ size }}</option>
+                    }
+                </select>
+                <span class="text-muted small">entries</span>
+            </div>
+
+            <!-- Info Text -->
+            <div class="text-muted small">
+                Showing <strong>{{ startRecord }}</strong> to <strong>{{ endRecord }}</strong> of <strong>{{
+                    totalElements }}</strong> entries
+            </div>
+
+            <!-- Pagination Controls -->
+            <nav aria-label="Table pagination">
+                <ul class="pagination pagination-sm mb-0">
+                    <!-- First Page -->
+                    <li class="page-item" [class.disabled]="currentPage === 0">
+                        <button class="page-link" (click)="goToPage(0)" [disabled]="currentPage === 0">
+                            <i class="bi bi-chevron-double-left"></i>
+                        </button>
+                    </li>
+                    <!-- Previous Page -->
+                    <li class="page-item" [class.disabled]="currentPage === 0">
+                        <button class="page-link" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                    </li>
+
+                    <!-- Page Numbers -->
+                    @for (page of visiblePages; track page) {
+                    <li class="page-item" [class.active]="page === currentPage">
+                        <button class="page-link" (click)="goToPage(page)">{{ page + 1 }}</button>
+                    </li>
+                    }
+
+                    <!-- Next Page -->
+                    <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+                        <button class="page-link" (click)="goToPage(currentPage + 1)"
+                            [disabled]="currentPage >= totalPages - 1">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </li>
+                    <!-- Last Page -->
+                    <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+                        <button class="page-link" (click)="goToPage(totalPages - 1)"
+                            [disabled]="currentPage >= totalPages - 1">
+                            <i class="bi bi-chevron-double-right"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    }
+</div>

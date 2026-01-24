@@ -1,0 +1,189 @@
+<app-sidebar></app-sidebar>
+<div class="main-content">
+    <div class="container-fluid py-4 px-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Product Management</h2>
+                <p class="text-muted">Manage your product catalog, prices, and status.</p>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary" (click)="toggleAddForm()">
+                    <i class="bi" [class.bi-plus-lg]="!showAddForm" [class.bi-x-lg]="showAddForm"></i>
+                    {{ showAddForm ? 'Close' : 'Add Product' }}
+                </button>
+            </div>
+
+            @if (showAddForm) {
+            <div class="card mb-4 border-primary shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Add New Product</h5>
+                </div>
+                <div class="card-body">
+                    <app-generic-form [fields]="productFields" submitLabel="Create Product"
+                        (formSubmit)="onFormSubmit($event)" (formCancel)="toggleAddForm()"></app-generic-form>
+                </div>
+            </div>
+            }
+        </div>
+        <app-generic-table [title]="'Products List'" [columns]="productColumns" [data]="products"
+            [showViewAction]="true" [showPagination]="true" [currentPage]="currentPage" [pageSize]="pageSize"
+            [totalElements]="totalElements" [totalPages]="totalPages" (actionClick)="onTableAction($event)"
+            (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+        </app-generic-table>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+@if (showEditModal) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark">Edit Product</h5>
+                <button type="button" class="btn-close" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body">
+                <app-generic-form [fields]="productFields" [initialData]="currentProduct" submitLabel="Save Changes"
+                    (formSubmit)="onFormSubmit($event)" (formCancel)="closeModals()"></app-generic-form>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- View Product Details Modal -->
+@if (showViewModal && currentProduct) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.6)" (click)="closeModals()">
+    <div class="modal-dialog modal-dialog-centered modal-lg" (click)="$event.stopPropagation()">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header bg-gradient-primary text-white border-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-box-seam me-2"></i>Product Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body p-0">
+                <!-- Product Images Carousel -->
+                @if (currentProduct.imageUrls && currentProduct.imageUrls.length > 0) {
+                <div class="product-images-section">
+                    <div class="image-carousel">
+                        <img [src]="viewedImageUrl" [alt]="currentProduct.name" class="main-product-image">
+                        @if (currentProduct.imageUrls.length > 1) {
+                        <div class="image-thumbnails">
+                            @for (img of currentProduct.imageUrls; track img) {
+                            <img [src]="img" [alt]="currentProduct.name" class="thumbnail-image"
+                                [class.active]="img === viewedImageUrl" (click)="setMainImage(img)">
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+                }
+
+                <!-- Product Info -->
+                <div class="product-info-section p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h3 class="product-name mb-1">{{ currentProduct.name }}</h3>
+                            <span class="sku-badge">SKU: {{ currentProduct.sku }}</span>
+                        </div>
+                        <span class="badge fs-6" [class.bg-success]="currentProduct.active"
+                            [class.bg-secondary]="!currentProduct.active">
+                            {{ currentProduct.active ? 'Active' : 'Inactive' }}
+                        </span>
+                    </div>
+
+                    <div class="price-section mb-4">
+                        <span class="price-label">Price</span>
+                        <span class="price-value">${{ currentProduct.price }}</span>
+                        <span class="unit-badge">per {{ currentProduct.unit }}</span>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <i class="bi bi-tag"></i>
+                            <div>
+                                <span class="detail-label">Category</span>
+                                <span class="detail-value">{{ currentProduct.category?.name || 'N/A' }}</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-box"></i>
+                            <div>
+                                <span class="detail-label">Unit</span>
+                                <span class="detail-value">{{ currentProduct.unit }}</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="bi bi-upc-scan"></i>
+                            <div>
+                                <span class="detail-label">Product ID</span>
+                                <span class="detail-value">#{{ currentProduct.id }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (currentProduct.description) {
+                    <div class="description-section mt-4">
+                        <h6 class="section-title"><i class="bi bi-file-text me-2"></i>Description</h6>
+                        <p class="description-text">{{ currentProduct.description }}</p>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Delete Confirmation Modal -->
+@if (showDeleteModal) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark">
+                    <i class="bi bi-exclamation-triangle text-warning me-2"></i>Delete Product
+                </h5>
+                <button type="button" class="btn-close" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3">Are you sure you want to delete <strong>{{ currentProduct?.name }}</strong>?</p>
+
+                <div class="delete-options">
+                    <div class="delete-option" [class.selected]="deleteType === 'soft'" (click)="setDeleteType('soft')">
+                        <div class="option-radio">
+                            <div class="radio-inner" *ngIf="deleteType === 'soft'"></div>
+                        </div>
+                        <div class="option-content">
+                            <h6 class="mb-1"><i class="bi bi-eye-slash me-2"></i>Soft Delete (Deactivate)</h6>
+                            <p class="text-muted small mb-0">The product will be marked as inactive but data will be
+                                preserved. You can reactivate it later.</p>
+                        </div>
+                    </div>
+
+                    <div class="delete-option" [class.selected]="deleteType === 'hard'" (click)="setDeleteType('hard')">
+                        <div class="option-radio danger">
+                            <div class="radio-inner" *ngIf="deleteType === 'hard'"></div>
+                        </div>
+                        <div class="option-content">
+                            <h6 class="mb-1 text-danger"><i class="bi bi-trash me-2"></i>Hard Delete (Permanent)</h6>
+                            <p class="text-muted small mb-0">The product will be permanently removed from the database.
+                                This action cannot be undone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" (click)="closeModals()">Cancel</button>
+                <button type="button" class="btn" [class.btn-warning]="deleteType === 'soft'"
+                    [class.btn-danger]="deleteType === 'hard'" (click)="onDeleteConfirm()">
+                    <i class="bi" [class.bi-eye-slash]="deleteType === 'soft'"
+                        [class.bi-trash]="deleteType === 'hard'"></i>
+                    {{ deleteType === 'soft' ? 'Deactivate' : 'Delete Permanently' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+}

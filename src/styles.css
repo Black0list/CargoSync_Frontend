@@ -1,1 +1,343 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ========================================
+   CARGOSYNC - SIMPLE & CLEAN THEME
+   ======================================== */
+
+:root {
+  /* Primary Action Color */
+  --cs-primary: #FF9F43;
+  --cs-primary-hover: #e8903d;
+
+  /* Light Mode */
+  --cs-bg: #f5f7fa;
+  --cs-bg-card: #ffffff;
+  --cs-text: #1a1a2e;
+  --cs-text-muted: #6c757d;
+  --cs-border: #e9ecef;
+
+  /* Font */
+  --cs-font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --cs-bg: #1B2850;
+  --cs-bg-card: #243158;
+  --cs-text: #ffffff;
+  --cs-text-muted: #a0aec0;
+  --cs-border: #3d4f7c;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body {
+  font-family: var(--cs-font);
+  background-color: var(--cs-bg);
+  color: var(--cs-text);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: var(--cs-primary);
+}
+
+a:hover {
+  color: var(--cs-primary-hover);
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--cs-text);
+  font-weight: 600;
+}
+
+.text-muted {
+  color: var(--cs-text-muted) !important;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn-primary {
+  background-color: var(--cs-primary);
+  border-color: var(--cs-primary);
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--cs-primary-hover);
+  border-color: var(--cs-primary-hover);
+  color: #fff;
+}
+
+.btn-primary:disabled {
+  background-color: var(--cs-primary);
+  border-color: var(--cs-primary);
+  opacity: 0.6;
+}
+
+.btn-outline-secondary {
+  border-color: var(--cs-border);
+  color: var(--cs-text);
+  border-radius: 8px;
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--cs-bg);
+  border-color: var(--cs-primary);
+  color: var(--cs-primary);
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+  background-color: var(--cs-bg-card);
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  color: var(--cs-text);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+/* ========================================
+   FORMS
+   ======================================== */
+
+.form-control,
+.form-select {
+  background-color: var(--cs-bg-card);
+  border: 1px solid var(--cs-border);
+  color: var(--cs-text);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--cs-bg-card);
+  border-color: var(--cs-primary);
+  color: var(--cs-text);
+  box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.15);
+}
+
+.form-control::placeholder {
+  color: var(--cs-text-muted);
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--cs-text);
+  margin-bottom: 0.4rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--cs-primary);
+  border-color: var(--cs-primary);
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+
+.cs-navbar {
+  background-color: var(--cs-bg-card);
+  border-bottom: 1px solid var(--cs-border);
+  padding: 1rem 0;
+}
+
+.cs-navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--cs-text);
+}
+
+.cs-navbar .nav-link {
+  color: var(--cs-text-muted);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.cs-navbar .nav-link:hover,
+.cs-navbar .nav-link.active {
+  color: var(--cs-primary);
+  background-color: rgba(255, 159, 67, 0.1);
+}
+
+.cs-navbar .navbar-toggler {
+  border: none;
+}
+
+.cs-navbar .navbar-toggler-icon {
+  filter: none;
+}
+
+[data-theme="dark"] .cs-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--cs-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.cs-sidebar {
+  background-color: var(--cs-bg-card);
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 5rem;
+}
+
+.cs-sidebar .nav-link {
+  color: var(--cs-text);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+}
+
+.cs-sidebar .nav-link:hover {
+  background-color: var(--cs-bg);
+}
+
+.cs-sidebar .nav-link.active {
+  background-color: rgba(255, 159, 67, 0.1);
+  color: var(--cs-primary);
+  font-weight: 600;
+}
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+
+.cs-page-header {
+  background-color: var(--cs-bg-card);
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   PRODUCT CARDS
+   ======================================== */
+
+.cs-product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cs-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   UTILITIES
+   ========================================*/
+/* Main content offset for sidebar */
+.main-content {
+  margin-left: 240px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+/* When sidebar is collapsed */
+.sidebar-collapsed .main-content {
+  margin-left: 70px;
+}
+
+/* Utilities */
+.cs-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* Alert overrides for dark mode */
+[data-theme="dark"] .alert-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  border-color: rgba(220, 53, 69, 0.3);
+  color: #f8d7da;
+}
+
+/* Pagination */
+.page-link {
+  background-color: var(--cs-bg-card);
+  border-color: var(--cs-border);
+  color: var(--cs-text);
+}
+
+.page-link:hover {
+  background-color: var(--cs-bg);
+  color: var(--cs-primary);
+}
+
+.page-item.active .page-link {
+  background-color: var(--cs-primary);
+  border-color: var(--cs-primary);
+}
+
+/* List group for sidebar */
+.list-group-item {
+  background-color: transparent;
+  border: none;
+  color: var(--cs-text);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+}
+
+.list-group-item:hover {
+  background-color: var(--cs-bg);
+}
+
+.list-group-item.active {
+  background-color: rgba(255, 159, 67, 0.1);
+  color: var(--cs-primary);
+}
+
+/* Badge override */
+.badge.bg-primary {
+  background-color: var(--cs-primary) !important;
+}

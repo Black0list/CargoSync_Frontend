@@ -1,0 +1,134 @@
+.storefront-navbar {
+    background: var(--cs-bg-card);
+    padding: 0.75rem 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1050;
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.logo-box {
+    background: var(--cs-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cs-text);
+    letter-spacing: -0.5px;
+}
+
+.text-orange {
+    color: var(--cs-primary);
+}
+
+.search-filter-wrapper {
+    max-width: 800px;
+}
+
+.search-group .form-control {
+    border-radius: 8px !important;
+    padding: 0.6rem 1rem;
+    background: var(--cs-bg);
+    border-color: var(--cs-border);
+    color: var(--cs-text);
+}
+
+.search-group .input-group-text {
+    background: var(--cs-bg) !important;
+    border-color: var(--cs-border) !important;
+    color: var(--cs-text-muted) !important;
+}
+
+.filter-select {
+    width: 160px;
+    border-radius: 8px;
+    background-color: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    color: var(--cs-text);
+    font-size: 0.9rem;
+}
+
+.price-input {
+    width: 85px;
+    border-radius: 8px;
+    background-color: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    color: var(--cs-text);
+    font-size: 0.9rem;
+}
+
+.price-input::placeholder {
+    color: var(--cs-text-muted);
+    font-size: 0.8rem;
+}
+
+.btn-orange-outline {
+    border: 2px solid var(--cs-primary);
+    color: var(--cs-primary);
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-orange-outline:hover {
+    background: var(--cs-primary);
+    color: white;
+}
+
+.dropdown-menu {
+    background-color: var(--cs-bg-card);
+    border: 1px solid var(--cs-border);
+}
+
+.dropdown-item {
+    color: var(--cs-text);
+}
+
+.dropdown-item:hover {
+    background-color: var(--cs-bg);
+    color: var(--cs-primary);
+}
+
+.nav-link.text-white {
+    color: var(--cs-text) !important;
+}
+
+.btn-icon .bi-text-white,
+.btn-icon .text-white {
+    color: var(--cs-text) !important;
+}
+
+.btn.text-white {
+    color: var(--cs-text) !important;
+}
+
+.btn-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hide-caret::after {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .search-filter-wrapper {
+        margin-right: 0 !important;
+    }
+}

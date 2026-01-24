@@ -1,0 +1,100 @@
+<app-sidebar></app-sidebar>
+<div class="main-content">
+    <div class="container-fluid py-4 px-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Order Management</h2>
+                <p class="text-muted">Manage system orders, status, and planning.</p>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary" (click)="toggleAddForm()">
+                    <i class="bi" [class.bi-plus-lg]="!showAddForm" [class.bi-x-lg]="showAddForm"></i>
+                    {{ showAddForm ? 'Close' : 'Add Order' }}
+                </button>
+            </div>
+
+            @if (showAddForm) {
+            <div class="card mb-4 border-primary shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Add New Order</h5>
+                </div>
+                <div class="card-body">
+                    <app-generic-form [fields]="orderFields" submitLabel="Create Order"
+                        (formSubmit)="onFormSubmit($event)" (formCancel)="toggleAddForm()">
+                    </app-generic-form>
+                </div>
+            </div>
+            }
+        </div>
+
+        <app-generic-table [title]="'Orders List'" [columns]="orderColumns" [data]="orders"
+            [customActions]="customActions" [showPagination]="true" [currentPage]="currentPage" [pageSize]="pageSize"
+            [totalElements]="totalElements" [totalPages]="totalPages" (actionClick)="onTableAction($event)"
+            (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+        </app-generic-table>
+    </div>
+</div>
+
+<!-- Accept Order (Select Supplier) Modal -->
+@if (showAcceptModal) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark">Promote to Purchase Order</h5>
+                <button type="button" class="btn-close" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body py-4">
+                <p class="text-muted small mb-4">Select a supplier to fulfill this internal order
+                    (#{{currentOrder?.id}}).</p>
+
+              <div class="mb-3">
+                <label class="form-label text-dark fw-bold small text-uppercase">Select Supplier</label>
+                <select class="form-select rounded-3 p-2 border-0 shadow-sm"
+                        [(ngModel)]="selectedSupplierId">
+                  <option [ngValue]="null">--- Choose Supplier ---</option>
+                  @for (sup of suppliers; track sup) {
+                    <option [ngValue]="sup.id"class="form-control" selected>{{ sup.name }} ({{ sup.contact }})</option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" (click)="closeModals()">Cancel</button>
+                <button type="button" class="btn btn-success rounded-pill px-4 fw-bold" [disabled]="!selectedSupplierId"
+                    (click)="confirmAccept(selectedSupplierId!)">
+                    Create Purchase Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Edit Order Modal -->
+@if (showEditModal) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-dark">Edit Order</h5>
+                <button type="button" class="btn-close" (click)="closeModals()"></button>
+            </div>
+            <div class="modal-body">
+                <app-generic-form [fields]="orderFields" [initialData]="currentOrder" submitLabel="Save Changes"
+                    (formSubmit)="onFormSubmit($event)" (formCancel)="closeModals()">
+                </app-generic-form>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Delete Confirmation -->
+@if (showDeleteModal) {
+<app-confirm-dialog [title]="'Delete Order'"
+    [message]="'Are you sure you want to delete order #' + currentOrder?.id + '?'"
+    description="This action cannot be undone." confirmLabel="Delete" type="delete" (confirm)="onDeleteConfirm()"
+    (cancel)="closeModals()">
+</app-confirm-dialog>
+}

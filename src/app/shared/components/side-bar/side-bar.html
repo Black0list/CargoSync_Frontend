@@ -1,0 +1,62 @@
+<aside class="cs-sidebar" [class.collapsed]="isCollapsed">
+
+  <!-- Logo -->
+  <div class="sidebar-header">
+    <a routerLink="/" class="sidebar-brand">
+      <i class="bi bi-box-seam-fill brand-icon"></i>
+      <span *ngIf="!isCollapsed">CargoSync</span>
+    </a>
+  </div>
+
+  <!-- Toggle -->
+  <button class="sidebar-toggle" (click)="toggleSidebar()">
+    <i class="bi" [ngClass]="isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
+  </button>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+
+    @for (item of menu; track item.label) {
+      @if (authService.hasAnyRole(item.roles)) {
+
+        <!-- Simple item -->
+        @if (!item.children) {
+          <a class="nav-item" [routerLink]="item.route" (click)="item.action ? handleAction(item.action) : null" routerLinkActive="active">
+            <i [class]="item.icon"></i>
+            <span *ngIf="!isCollapsed">{{ item.label }}</span>
+          </a>
+        }
+
+        <!-- Group -->
+        @if (item.children) {
+          <div class="nav-group-title" *ngIf="!isCollapsed">
+            <i [class]="item.icon"></i>
+            {{ item.label }}
+          </div>
+
+          <div class="nav-group">
+            @for (child of item.children; track child.label) {
+              @if (authService.hasAnyRole(child.roles)) {
+                <a class="nav-item sub-item" [routerLink]="child.route">
+                  <span *ngIf="!isCollapsed">{{ child.label }}</span>
+                </a>
+              }
+            }
+          </div>
+        }
+      }
+    }
+
+    <button class="nav-item theme-btn" (click)="toggleTheme()">
+      <i class="bi" [ngClass]="isDarkMode ? 'bi-sun' : 'bi-moon'"></i>
+      <span class="nav-text" *ngIf="!isCollapsed">{{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}</span>
+    </button>
+
+    <button class="nav-item theme-btn text-danger" (click)="handleAction('logout')">
+      <i class="bi bi-box-arrow-right"></i>
+      <span class="nav-text" *ngIf="!isCollapsed">Logout</span>
+    </button>
+
+  </nav>
+
+</aside>
